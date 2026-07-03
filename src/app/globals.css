@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-surface-dark bg-white antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -20%, rgba(91, 45, 163, 0.06), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(249, 115, 22, 0.04), transparent);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-brand-purple/20 text-brand-purple-dark;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/75 backdrop-blur-2xl border border-white/40 shadow-glass;
+  }
+
+  .glass-dark {
+    @apply bg-surface-dark/85 backdrop-blur-2xl border border-white/10;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-8 md:py-10;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-[0.2em]
+           bg-brand-orange/10 text-brand-orange border border-brand-orange/20;
+  }
+
+  .section-label-light {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-[0.2em]
+           bg-white/15 text-white/95 border border-white/25 backdrop-blur-sm;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-purple via-brand-purple-light to-brand-orange bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full
+           bg-brand-purple text-white font-semibold overflow-hidden
+           shadow-lg shadow-brand-purple/25
+           transition-all duration-300
+           hover:shadow-xl hover:shadow-brand-purple/35 hover:-translate-y-0.5
+           active:scale-[0.98];
+  }
+
+  .btn-primary::before {
+    content: "";
+    @apply absolute inset-0 bg-gradient-to-r from-brand-purple-light to-brand-purple opacity-0 transition-opacity duration-300;
+  }
+
+  .btn-primary:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-primary > * {
+    @apply relative z-10;
+  }
+
+  .btn-cta {
+    @apply relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full
+           bg-gradient-to-r from-brand-orange to-brand-orange-light text-white font-semibold
+           shadow-lg shadow-brand-orange/30 overflow-hidden
+           transition-all duration-300
+           hover:shadow-xl hover:shadow-brand-orange/40 hover:-translate-y-0.5
+           active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full
+           border-2 border-brand-purple/30 text-brand-purple font-semibold bg-white/80
+           transition-all duration-300
+           hover:border-brand-purple hover:bg-brand-purple hover:text-white hover:shadow-lg hover:shadow-brand-purple/20
+           active:scale-[0.98];
+  }
+
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full
+           glass text-white font-semibold
+           hover:bg-white/25 hover:border-white/40
+           transition-all duration-300 active:scale-[0.98];
+  }
+
+  .card-premium {
+    @apply relative bg-white rounded-[1.75rem] overflow-hidden
+           border border-gray-100/80 shadow-card
+           transition-all duration-500 ease-out;
+  }
+
+  .card-premium::before {
+    content: "";
+    @apply absolute inset-0 rounded-[1.75rem] p-[1px] pointer-events-none opacity-0 transition-opacity duration-500;
+    background: linear-gradient(135deg, rgba(91,45,163,0.4), rgba(249,115,22,0.4));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .card-premium:hover::before {
+    @apply opacity-100;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-2 hover:shadow-card-hover;
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(rgba(91, 45, 163, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .mesh-gradient {
+    background:
+      radial-gradient(at 20% 30%, rgba(91, 45, 163, 0.15) 0%, transparent 50%),
+      radial-gradient(at 80% 20%, rgba(249, 115, 22, 0.12) 0%, transparent 50%),
+      radial-gradient(at 60% 80%, rgba(123, 77, 191, 0.1) 0%, transparent 50%);
+  }
+
+  .image-frame {
+    @apply relative rounded-[2rem] overflow-hidden;
+    box-shadow:
+      0 25px 50px -12px rgba(91, 45, 163, 0.2),
+      0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .image-frame::after {
+    content: "";
+    @apply absolute inset-0 rounded-[2rem] pointer-events-none;
+    background: linear-gradient(135deg, rgba(91,45,163,0.08) 0%, transparent 50%, rgba(249,115,22,0.06) 100%);
+  }
+
+  .nav-pill {
+    @apply rounded-full px-2 py-1.5 transition-all duration-300;
+  }
+
+  .nav-pill-active {
+    @apply bg-brand-purple/10 text-brand-purple font-semibold;
+  }
+
+  .stat-card {
+    @apply relative p-6 md:p-8 rounded-[1.75rem] text-center overflow-hidden
+           bg-white/10 backdrop-blur-xl border border-white/20;
+  }
+
+  .stat-card::before {
+    content: "";
+    @apply absolute top-0 left-1/2 -translate-x-1/2 w-16 h-1 rounded-full;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  }
+
+  .page-header {
+    @apply relative pt-36 pb-20 overflow-hidden;
+  }
+
+  .page-header::before {
+    content: "";
+    @apply absolute inset-0 mesh-gradient;
+  }
+
+  .input-premium {
+    @apply w-full px-5 py-3.5 rounded-2xl border border-gray-200/80 bg-white/90
+           text-surface-dark placeholder:text-gray-400
+           focus:border-brand-purple focus:ring-4 focus:ring-brand-purple/10 outline-none
+           transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px rgba(249, 115, 22, 0.4);
+  }
+}
+
+@keyframes brand-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-brand-scroll {
+  animation: brand-scroll 35s linear infinite;
+}
+
+.animate-brand-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
